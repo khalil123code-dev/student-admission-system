@@ -1,114 +1,70 @@
+def get_num(prompt, min_v, max_v):
+    while True:
+        try:
+            num = float(input(prompt))
+            if min_v <= num <= max_v:
+                return num
+            else:
+                print(f'Please enter a number between {min_v} and {max_v}')
+        except ValueError:
+            print('Invalid input!Please enter a number.')
 while True:
-    name = input("Enter your name: ").strip()
+    name = input("Enter your full name: ").strip()
     if name and name.replace(" ", "").isalpha():
         break
     print("Invalid input! Please enter a valid name using letters only.")
-        
+programs = {'1': ('Bachelor', 18) , '2': ('Master', 22) , '3': ('PhD', 24) ,}
+print('1: Bachelor | 2: Master | 3: PhD')
 while True:
-
-    try:
-        age = int(input("Enter your age: "))
-
-    except ValueError:
-        print("Invalid input! Please enter a valid integer.")
-        continue
-
-    if age < 10 or age > 70:
-        print("Invalid age! Please enter a realistic age between 10 and 70.")
-        continue
-
-    print("Input accepted.")
-    break
-
-if age < 18:
-    print("Sorry! Your age is below the minimum requirement.")
+    choice = input('Choose your program (1, 2, or 3): ')
+    if choice in programs:
+        break
+    print('Invalid choice! Please enter 1, 2, or 3. ')
+program_name, min_age = programs[choice]
+age = get_num('Enter your age: ', 7, 70)
+if age < min_age:
+    print(f'Sorry! Minimum age for {program_name} is {min_age}.')
     exit()
-
-while True:
-    try:
-        grade_1 = float(input("Enter your grade in Mathematics: "))
-
-    except ValueError:
-        print("Invalid input! Please enter a valid number.")
-        continue
-
-    if grade_1 > 100 or grade_1 < 0:
-        print("Invalid grade! Grade must be between 0 and 100.")
-        continue
-
-    break
-
-while True:
-    try:
-        grade_2 = float(input("Enter your grade in Programming: "))
-
-    except ValueError:
-        print("Invalid input! Please enter a valid number.")
-        continue
-
-    if grade_2 > 100 or grade_2 < 0:
-        print("Invalid grade! Grade must be between 0 and 100.")
-        continue
-
-    break
-
-while True:
-    try:
-        grade_3 = float(input("Enter your grade in English: "))
-
-    except ValueError:
-        print("Invalid input! Please enter a valid number.")
-        continue
-
-    if grade_3 > 100 or grade_3 < 0:
-        print("Invalid grade! Grade must be between 0 and 100.")
-        continue
-
-    break
-
-
-max_grade = 100
-num_subjects = 3
-max_total = max_grade * num_subjects
-
-total = grade_1 + grade_2 + grade_3
-average = total / num_subjects
-result_1 = round(average, 2)
-percentage = (total / max_total) * 100
-result_2 = round(percentage, 2)
-
-min_passing_score = 50
-passing_all_subjects = (grade_1 >= min_passing_score and grade_2 >= min_passing_score and grade_3 >= min_passing_score)
-
-if average >= min_passing_score and passing_all_subjects:
-    admission_status = "Accepted"
-    print("Congratulations! You have been accepted.")
-
-elif average < min_passing_score and not passing_all_subjects:
-    admission_status = "Rejected"
-    print("Sorry! Both your average and at least one subject are below the minimum requirement.")
-
-elif average < min_passing_score:
-    admission_status = "Rejected"
-    print("Sorry! Your average is below the minimum requirement.")
-
-else:
-    admission_status = "Rejected"
-    print("Sorry! At least one subject grade is below the minimum requirement.")
-
-print("========== STUDENT REPORT ==========")
-
-print(f"Student name: {name}")
-print(f"Age: {age}")
-
-print(f"Mathematics: {grade_1}")
-print(f"Programming: {grade_2}")
-print(f"English: {grade_3}")
-
-print(f"Total Marks: {total}")
-print(f"Average: {result_1}")
-print(f"Percentage: {result_2}%")
-
-print(f"Admission Status: {admission_status}")
-
-print("====================================")
+if choice == '1':
+    subjects = ['English', 'Mathematics', 'Programming']
+    total = 0
+    for sub in subjects:
+        total += get_num(f'Enter {sub} grade: ', 0, 100)
+    min_percent = 60
+    percent = total / len(subjects)
+    summary = (f'Total: {total} | Percent: {percent:.1f}%')
+    if percent >= min_percent:
+        status = 'Accepted'
+        print('Congratulations! You have been accepted.')
+    else:
+        status = 'Rejected'
+        print(f'Sorry! Minimum percent is {min_percent}%.')
+elif choice == '2':
+    min_gpa = 2.5
+    gpa = get_num('Enter your Bachelor GPA (0-4): ', 0, 4)
+    summary = (f'Bachelor GPA: {gpa}')
+    if gpa >= min_gpa:
+        status = 'Accepted'
+        print('Congratulations! You are accepted in the Master program.')
+    else:
+        status = 'Rejected'
+        print(f'Sorry! Minimum GPA for Master is {min_gpa}.')
+elif choice == '3':
+    min_gpa = 3.0
+    min_certs = 2
+    gpa = get_num('Enter your Master GPA (0-4): ', 0, 4)
+    certs = get_num('How many certificates do you have? ', 0, 20)
+    summary = (f'Master GPA: {gpa} | Certificates: {int(certs)}')
+    if gpa >= min_gpa and certs >= min_certs:
+        status = 'Accepted'
+        print(f'Congratulations! You have been accepted in the PhD program.')
+    else:
+        status = 'Rejected'
+        print(f'Sorry! Minimum GPA is {min_gpa} and minimum certificates is {min_certs}.')
+print('========== STUDENT REPORT ==========')
+print(f'Student name: {name}')
+print(f'Age: {int(age)}')
+print(f'Program: {program_name}')
+print(f'Status: {status}')
+print(f'Summary: {summary}')
+print('====================================')
